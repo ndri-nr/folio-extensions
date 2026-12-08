@@ -1,0 +1,9 @@
+{
+  "id": "id.artivy.ext.archtranslation",
+  "name": "Archives Novel",
+  "lang": "id",
+  "version": 1,
+  "api": 1,
+  "hosts": ["archtranslation.com"],
+  "nsfw": false
+}
