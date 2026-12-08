@@ -69,10 +69,13 @@
     tocControl() { return { kind: '', options: 0, links: [] }; },
 
     // Some chapters are only an illustration (the "Bab Cover"): with its image, it is complete,
-    // though it has almost no text.
+    // though it has almost no text. The caption gives it text: Folio up to 0.9.15 stops a
+    // download at a chapter whose text equals the one before, and "no text" counted as equal.
     async chapter(arg, ctx) {
       const r = await ctx.generic.chapter({ ...arg, contentSel: arg.contentSel || '#folio-arch' });
-      if (r.html && r.images && r.images.length && r.len < 200) return { ...r, len: 200, whole: true };
+      if (r.html && r.images && r.images.length && r.len < 200) {
+        return { ...r, html: `${r.html}<p><em>(Ilustrasi)</em></p>`, len: 200, whole: true };
+      }
       return r;
     },
 

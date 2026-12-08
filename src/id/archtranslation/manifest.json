@@ -2,7 +2,7 @@
   "id": "id.artivy.ext.archtranslation",
   "name": "Archives Novel",
   "lang": "id",
-  "version": 1,
+  "version": 2,
   "api": 1,
   "hosts": ["archtranslation.com"],
   "nsfw": false
