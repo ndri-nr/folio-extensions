@@ -1,0 +1,13 @@
+{
+  "id": "id.artivy.ext.ao3",
+  "name": "Archive of Our Own",
+  "lang": "multi",
+  "version": 1,
+  "api": 1,
+  "hosts": [
+    "archiveofourown.org",
+    "ao3.org"
+  ],
+  "nsfw": true,
+  "login": "https://archiveofourown.org/users/login"
+}
