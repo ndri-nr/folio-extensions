@@ -1,0 +1,9 @@
+{
+  "id": "id.artivy.ext.azurechronicles",
+  "name": "Azure Chronicles",
+  "lang": "en",
+  "version": 1,
+  "api": 1,
+  "hosts": ["azurechronicles.com"],
+  "nsfw": false
+}
