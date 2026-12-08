@@ -1,0 +1,9 @@
+{
+  "id": "id.artivy.ext.wtrlab",
+  "name": "WTR-LAB",
+  "lang": "en",
+  "version": 1,
+  "api": 1,
+  "hosts": ["wtr-lab.com"],
+  "nsfw": false
+}
