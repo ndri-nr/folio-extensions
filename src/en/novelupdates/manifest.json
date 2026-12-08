@@ -7,5 +7,7 @@
   "hosts": [
     "novelupdates.com"
   ],
-  "nsfw": false
+  "nsfw": false,
+  "login": "https://www.novelupdates.com/login/",
+  "loginRequired": true
 }

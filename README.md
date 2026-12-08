@@ -17,7 +17,7 @@ or other sites' cookies.
 ## Layout
 
 ```
-src/<lang>/<slug>/manifest.json   id, name, lang, version, api, hosts, nsfw
+src/<lang>/<slug>/manifest.json   id, name, lang, version, api, hosts, nsfw, login, loginRequired
 src/<lang>/<slug>/index.js        folioExt({ ... })
 src/<lang>/<slug>/icon.png        the site's icon, 96x96 PNG (shown in Folio's list)
 src/_template/                    copy this to start
@@ -38,6 +38,10 @@ tools/serve.mjs                   build + local server for a Folio debug build
   "nsfw": false
 }
 ```
+
+Add `"login": "https://<host>/login/"` when the site has accounts; Folio shows a log-in button that
+opens that page. Add `"loginRequired": true` too when it shows chapters only to a logged-in account:
+Folio labels it "Login needed" and opens the login page right after it is installed.
 
 ## Contract (api 1)
 

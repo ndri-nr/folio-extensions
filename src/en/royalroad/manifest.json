@@ -7,5 +7,6 @@
   "hosts": [
     "royalroad.com"
   ],
-  "nsfw": false
+  "nsfw": false,
+  "login": "https://www.royalroad.com/account/login"
 }

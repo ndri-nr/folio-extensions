@@ -4,6 +4,9 @@
   "lang": "en",
   "version": 1,
   "api": 1,
-  "hosts": ["azurechronicles.com"],
-  "nsfw": false
+  "hosts": [
+    "azurechronicles.com"
+  ],
+  "nsfw": false,
+  "login": "https://azurechronicles.com/login/"
 }

@@ -4,6 +4,9 @@
   "lang": "id",
   "version": 2,
   "api": 1,
-  "hosts": ["archtranslation.com"],
-  "nsfw": false
+  "hosts": [
+    "archtranslation.com"
+  ],
+  "nsfw": false,
+  "login": "https://archtranslation.com/login"
 }

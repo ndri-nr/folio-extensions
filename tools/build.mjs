@@ -57,6 +57,12 @@ for (const dir of dirs) {
     if (!HOST.test(h) || h.startsWith('www.')) fail(at, `host "${h}": lower case, no scheme, no www.`);
     if (hosts.has(h)) fail(at, `host ${h} is already ${hosts.get(h)}'s`); else hosts.set(h, m.id);
   }
+  if (m.login !== undefined) {
+    let u = null; try { u = new URL(m.login); } catch {}
+    if (!u || u.protocol !== 'https:' || !(m.hosts || []).some(h => u.hostname === h || u.hostname.endsWith('.' + h)))
+      fail(at, 'login must be an https:// page on one of its hosts');
+  }
+  if (m.loginRequired && !m.login) fail(at, 'loginRequired needs login (its login page)');
   if (ids.has(m.id)) fail(at, `id ${m.id} is already used by ${ids.get(m.id)}`); else ids.set(m.id, at);
   if (Buffer.byteLength(code) > MAX_BYTES) fail(at, `index.js is over ${MAX_BYTES / 1024} KB`);
   if (!code.includes(`'${m.id}'`) && !code.includes(`"${m.id}"`)) fail(at, `index.js must call folioExt({ id: '${m.id}' })`);
@@ -77,7 +83,7 @@ for (const dir of dirs) {
   }
   const icon = existsSync(join(src, dir, 'icon.png')) ? `${lang}/${slug}.png` : null;
   exts.push({ dir, code, icon, entry: { id: m.id, name: m.name, lang, version: m.version, api: m.api, hosts: m.hosts,
-    file: `${lang}/${slug}.js`, sha256: createHash('sha256').update(code).digest('hex'), icon, nsfw: !!m.nsfw } });
+    file: `${lang}/${slug}.js`, sha256: createHash('sha256').update(code).digest('hex'), icon, nsfw: !!m.nsfw, login: m.login || null, loginRequired: !!m.loginRequired } });
 }
 
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
@@ -104,7 +110,7 @@ code{background:#eee;padding:2px 6px;border-radius:4px}@media(prefers-color-sche
 <p>Site readers for <a href="https://artivy.id/apps/folio/">Folio</a>'s web books. Folio already knows this repository:
 Settings, Web books, Extensions. Its address is <code>https://ext.artivy.id/folio/index.json</code>.</p>
 <ul style="list-style:none;padding:0">${exts.map(e => `<li>${e.icon ? `<img src="folio/${e.icon}" alt="">` : ''}<span>${esc(e.entry.name)}<br>
-<small>${esc(e.entry.hosts.join(', '))} · ${esc(e.entry.lang)} · v${e.entry.version}</small></span></li>`).join('')}</ul>
+<small>${esc(e.entry.hosts.join(', '))} · ${esc(e.entry.lang)} · v${e.entry.version}${e.entry.loginRequired ? ' · login needed' : ''}</small></span></li>`).join('')}</ul>
 <p><small>Write one: <a href="https://github.com/ndri-nr/folio-extensions">github.com/ndri-nr/folio-extensions</a></small></p>
 `);
 console.log(`dist/ written: ${exts.length} extensions`);

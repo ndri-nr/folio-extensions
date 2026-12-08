@@ -7,5 +7,6 @@
   "hosts": [
     "wattpad.com"
   ],
-  "nsfw": false
+  "nsfw": false,
+  "login": "https://www.wattpad.com/login"
 }

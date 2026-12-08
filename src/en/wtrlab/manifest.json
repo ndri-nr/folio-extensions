@@ -4,6 +4,9 @@
   "lang": "en",
   "version": 1,
   "api": 1,
-  "hosts": ["wtr-lab.com"],
-  "nsfw": false
+  "hosts": [
+    "wtr-lab.com"
+  ],
+  "nsfw": false,
+  "login": "https://wtr-lab.com/en/auth/login"
 }

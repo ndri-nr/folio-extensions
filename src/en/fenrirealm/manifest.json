@@ -7,5 +7,6 @@
   "hosts": [
     "fenrirealm.com"
   ],
-  "nsfw": false
+  "nsfw": false,
+  "login": "https://fenrirealm.com/auth/login"
 }

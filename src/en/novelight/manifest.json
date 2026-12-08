@@ -7,5 +7,6 @@
   "hosts": [
     "novelight.net"
   ],
-  "nsfw": false
+  "nsfw": false,
+  "login": "https://novelight.net/user/login/"
 }
