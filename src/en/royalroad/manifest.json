@@ -1,0 +1,11 @@
+{
+  "id": "id.artivy.ext.royalroad",
+  "name": "Royal Road",
+  "lang": "en",
+  "version": 1,
+  "api": 1,
+  "hosts": [
+    "royalroad.com"
+  ],
+  "nsfw": false
+}

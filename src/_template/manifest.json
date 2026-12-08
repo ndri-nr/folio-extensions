@@ -1,0 +1,11 @@
+{
+  "id": "com.example.ext.site",
+  "name": "Example Site",
+  "lang": "en",
+  "version": 1,
+  "api": 1,
+  "hosts": [
+    "example.com"
+  ],
+  "nsfw": false
+}

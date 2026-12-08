@@ -1,0 +1,11 @@
+{
+  "id": "id.artivy.ext.wattpad",
+  "name": "Wattpad",
+  "lang": "multi",
+  "version": 1,
+  "api": 1,
+  "hosts": [
+    "wattpad.com"
+  ],
+  "nsfw": false
+}
