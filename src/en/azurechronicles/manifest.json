@@ -2,11 +2,12 @@
   "id": "id.artivy.ext.azurechronicles",
   "name": "Azure Chronicles",
   "lang": "en",
-  "version": 1,
+  "version": 2,
   "api": 1,
   "hosts": [
     "azurechronicles.com"
   ],
   "nsfw": false,
+  "search": "https://azurechronicles.com/series/?q={query}",
   "login": "https://azurechronicles.com/login/"
 }

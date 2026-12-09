@@ -8,7 +8,7 @@
     "novelupdates.com"
   ],
   "nsfw": false,
-  "search": "https://www.novelupdates.com/?s={query}&post_type=seriesplans",
+  "search": "https://www.novelupdates.com/series-finder/?sf=1&sh={query}",
   "login": "https://www.novelupdates.com/login/",
   "loginRequired": true
 }

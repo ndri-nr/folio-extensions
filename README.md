@@ -86,7 +86,10 @@ Every function is optional. One you leave out is done by Folio's generic reader.
 - `search`: start from `ctx.generic.search({ ...arg, link: '^/novel/[^/]+/?$' })`. `link` is a
   pattern for a novel page's path; the generic search finds each result's card, title and cover
   around those links. Add `filter: true` when the page lists every novel (the search runs in the
-  page's own script): only titles with every word of the query are kept. At most 30 results.
+  page's own script): only titles with every word of the query are kept. Add `scope` (a
+  selector) when the page also lists other novels ("popular", "recommended"): only links inside
+  its matches count, and no match means no results. Sidebars and widgets (`aside`, `.sidebar`,
+  `.widget`) are always skipped. At most 30 results.
 
 - `login: { url, ask, fail }`: the chapter list needs an account. Folio shows `url` to the
   reader with `ask` ("Log in to X, then tap Done."), then calls `series` again. `fail` is the

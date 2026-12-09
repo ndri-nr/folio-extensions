@@ -83,5 +83,10 @@
       if (doc.querySelector(PROSE) || !doc.body || !LOCKED.test(doc.body.textContent)) return;
       doc.body.innerHTML = '<p>This chapter is locked.</p>';
     },
+
+    // Its search page (manifest "search") is open: novel pages are ^/novel/[^/]+/?$.
+    search(arg, ctx) {
+      return ctx.generic.search({ ...arg, link: '^/novel/[^/]+/?$' });
+    },
   });
 })();
