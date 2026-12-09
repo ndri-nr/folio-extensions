@@ -17,7 +17,7 @@ or other sites' cookies.
 ## Layout
 
 ```
-src/<lang>/<slug>/manifest.json   id, name, lang, version, api, hosts, nsfw, login, loginRequired
+src/<lang>/<slug>/manifest.json   id, name, lang, version, api, hosts, nsfw, login, loginRequired, search
 src/<lang>/<slug>/index.js        folioExt({ ... })
 src/<lang>/<slug>/icon.png        the site's icon, 96x96 PNG (shown in Folio's list)
 src/_template/                    copy this to start
@@ -43,6 +43,10 @@ Add `"login": "https://<host>/login/"` when the site has accounts; Folio shows a
 opens that page. Add `"loginRequired": true` too when it shows chapters only to a logged-in account:
 Folio labels it "Login needed" and opens the login page right after it is installed.
 
+Add `"search": "https://<host>/search?q={query}"` when the site has a search page. Folio's
+Search novel sites opens it (the reader's words, URL-encoded, in place of `{query}`) and calls the
+extension's `search` on that page. Sites without it are left out of the search.
+
 ## Contract (api 1)
 
 ```js
@@ -55,6 +59,7 @@ folioExt({
   state(arg, ctx) {},            // is the page ready (challenge, gate, loading)
   async more(arg, ctx) {}, moreDone(arg, ctx) {}, // a list read in several paced steps
   prepare(doc, ctx) {},          // clean a chapter page before it is read
+  search(arg, ctx) {},           // the novels the open search page lists
 });
 ```
 
@@ -76,6 +81,15 @@ Every function is optional. One you leave out is done by Folio's generic reader.
 | `more` | `{ i }` (1, 2, … up to `series`' `more`) | `{ status, done? }`. Folio waits 1-2 s between calls and 20 s after a 429 |
 | `moreDone` | `{}` | `{ chapters }`: the final list, replacing `series`' |
 | `prepare` | the chapter's `Document` | nothing: change the document in place |
+| `search` | `{ query }`, on the manifest's `search` page | `{ status, results: [{ url, title, author?, cover? }] }`, or `{ challenge: true }` |
+
+- `search`: start from `ctx.generic.search({ ...arg, link: '^/novel/[^/]+/?$' })`. `link` is a
+  pattern for a novel page's path; the generic search finds each result's card, title and cover
+  around those links. Add `filter: true` when the page lists every novel (the search runs in the
+  page's own script): only titles with every word of the query are kept. Add `scope` (a
+  selector) when the page also lists other novels ("popular", "recommended"): only links inside
+  its matches count, and no match means no results. Sidebars and widgets (`aside`, `.sidebar`,
+  `.widget`) are always skipped. At most 30 results.
 
 - `login: { url, ask, fail }`: the chapter list needs an account. Folio shows `url` to the
   reader with `ask` ("Log in to X, then tap Done."), then calls `series` again. `fail` is the

@@ -62,5 +62,10 @@
       if (!drawn()) return { status: 200, url: location.href, html: '', images: [], len: 0, loading: true };
       return ctx.generic.chapter({ ...arg, contentSel: arg.contentSel || BODY });
     },
+
+    // Its search page (manifest "search") is open: novel pages are ^/en/novel/\d+/[^/]+/?$.
+    search(arg, ctx) {
+      return ctx.generic.search({ ...arg, link: '^/en/novel/\\d+/[^/]+/?$' });
+    },
   });
 })();

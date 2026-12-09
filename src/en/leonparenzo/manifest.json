@@ -2,10 +2,11 @@
   "id": "id.artivy.ext.leonparenzo",
   "name": "LP Webnovels",
   "lang": "en",
-  "version": 1,
+  "version": 2,
   "api": 1,
   "hosts": [
     "webnovel.leonparenzo.com"
   ],
-  "nsfw": false
+  "nsfw": false,
+  "search": "https://webnovel.leonparenzo.com/?s={query}&post_type=fcn_story"
 }

@@ -38,5 +38,10 @@
       for (const m of css.matchAll(/\.([\w-]+)\s*\{[^}]*display\s*:\s*none/gi))
         doc.querySelectorAll('.' + CSS.escape(m[1])).forEach(e => e.remove());
     },
+
+    // Its search page (manifest "search") is open: novel pages are ^/fiction/\d+/[^/]+/?$.
+    search(arg, ctx) {
+      return ctx.generic.search({ ...arg, link: '^/fiction/\\d+/[^/]+/?$' });
+    },
   });
 })();

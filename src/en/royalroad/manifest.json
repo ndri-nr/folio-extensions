@@ -2,11 +2,12 @@
   "id": "id.artivy.ext.royalroad",
   "name": "Royal Road",
   "lang": "en",
-  "version": 1,
+  "version": 2,
   "api": 1,
   "hosts": [
     "royalroad.com"
   ],
   "nsfw": false,
+  "search": "https://www.royalroad.com/fictions/search?title={query}",
   "login": "https://www.royalroad.com/account/login"
 }

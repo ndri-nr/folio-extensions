@@ -2,11 +2,12 @@
   "id": "id.artivy.ext.wtrlab",
   "name": "WTR-LAB",
   "lang": "en",
-  "version": 1,
+  "version": 2,
   "api": 1,
   "hosts": [
     "wtr-lab.com"
   ],
   "nsfw": false,
+  "search": "https://wtr-lab.com/en/novel-finder?text={query}",
   "login": "https://wtr-lab.com/en/auth/login"
 }

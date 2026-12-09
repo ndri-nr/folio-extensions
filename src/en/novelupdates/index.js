@@ -68,5 +68,10 @@
       if (!arg.live && NU.test(new URL(url).hostname)) return { status: 200, url, html: '', images: [], len: 0 };
       return ctx.generic.chapter(arg);
     },
+
+    // Its search page (manifest "search") is open: novel pages are ^/series/[^/]+/?$.
+    search(arg, ctx) {
+      return ctx.generic.search({ ...arg, link: '^/series/[^/]+/?$' });
+    },
   });
 })();
