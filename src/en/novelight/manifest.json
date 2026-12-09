@@ -2,11 +2,12 @@
   "id": "id.artivy.ext.novelight",
   "name": "Novelight",
   "lang": "en",
-  "version": 1,
+  "version": 2,
   "api": 1,
   "hosts": [
     "novelight.net"
   ],
   "nsfw": false,
+  "search": "https://novelight.net/catalog/?search={query}",
   "login": "https://novelight.net/user/login/"
 }

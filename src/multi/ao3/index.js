@@ -53,5 +53,10 @@
     prepare(doc) {
       doc.querySelectorAll('#chapters h3.landmark').forEach(e => e.remove());
     },
+
+    // Its search page (manifest "search") is open: novel pages are ^/works/\d+/?$.
+    search(arg, ctx) {
+      return ctx.generic.search({ ...arg, link: '^/works/\\d+/?$' });
+    },
   });
 })();

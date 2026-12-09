@@ -2,10 +2,11 @@
   "id": "id.artivy.ext.readthedrama",
   "name": "ReadTheDrama",
   "lang": "en",
-  "version": 1,
+  "version": 2,
   "api": 1,
   "hosts": [
     "readthedrama.com"
   ],
-  "nsfw": false
+  "nsfw": false,
+  "search": "https://readthedrama.com/novels?search={query}"
 }

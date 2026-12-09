@@ -52,5 +52,10 @@
       }
       return ctx.generic.chapter(arg);
     },
+
+    // Its search page (manifest "search") is open: novel pages are ^/story/\d+.
+    search(arg, ctx) {
+      return ctx.generic.search({ ...arg, link: '^/story/\\d+' });
+    },
   });
 })();

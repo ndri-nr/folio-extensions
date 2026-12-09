@@ -2,11 +2,12 @@
   "id": "id.artivy.ext.wattpad",
   "name": "Wattpad",
   "lang": "multi",
-  "version": 1,
+  "version": 2,
   "api": 1,
   "hosts": [
     "wattpad.com"
   ],
   "nsfw": false,
+  "search": "https://www.wattpad.com/search/{query}",
   "login": "https://www.wattpad.com/login"
 }

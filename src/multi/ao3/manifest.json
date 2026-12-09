@@ -2,12 +2,13 @@
   "id": "id.artivy.ext.ao3",
   "name": "Archive of Our Own",
   "lang": "multi",
-  "version": 1,
+  "version": 2,
   "api": 1,
   "hosts": [
     "archiveofourown.org",
     "ao3.org"
   ],
   "nsfw": true,
+  "search": "https://archiveofourown.org/works/search?work_search%5Bquery%5D={query}",
   "login": "https://archiveofourown.org/users/login"
 }

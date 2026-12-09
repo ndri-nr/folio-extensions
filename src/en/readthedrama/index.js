@@ -4,4 +4,10 @@
 // fix for it, when the site changes, ships here instead of in a Folio update.
 folioExt({
   id: 'id.artivy.ext.readthedrama',
+
+  // Its search page (manifest "search") is open: novel pages are ^/novels/[^/]+/?$.
+  search(arg, ctx) {
+    // The site lists every novel on one page: keep the titles that match.
+    return ctx.generic.search({ ...arg, link: '^/novels/[^/]+/?$', filter: true });
+  },
 });

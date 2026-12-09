@@ -43,5 +43,10 @@
       const x = ctx.util.extract(r.doc, r.url, arg.contentSel || CONTENT);
       return { status: r.status, url: r.url, next: ctx.util.findNext(r.doc, r.url), ...(x || { html: '', images: [], len: 0 }) };
     },
+
+    // Its search page (manifest "search") is open: novel pages are ^/story/[^/]+/?$.
+    search(arg, ctx) {
+      return ctx.generic.search({ ...arg, link: '^/story/[^/]+/?$' });
+    },
   });
 })();

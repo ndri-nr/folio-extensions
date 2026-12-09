@@ -2,12 +2,13 @@
   "id": "id.artivy.ext.novelupdates",
   "name": "NovelUpdates",
   "lang": "en",
-  "version": 1,
+  "version": 2,
   "api": 1,
   "hosts": [
     "novelupdates.com"
   ],
   "nsfw": false,
+  "search": "https://www.novelupdates.com/?s={query}&post_type=seriesplans",
   "login": "https://www.novelupdates.com/login/",
   "loginRequired": true
 }

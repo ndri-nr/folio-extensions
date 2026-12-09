@@ -2,10 +2,11 @@
   "id": "id.artivy.ext.sakuranovel",
   "name": "Sakuranovel",
   "lang": "id",
-  "version": 1,
+  "version": 2,
   "api": 1,
   "hosts": [
     "sakuranovel.id"
   ],
-  "nsfw": false
+  "nsfw": false,
+  "search": "https://sakuranovel.id/?s={query}"
 }
