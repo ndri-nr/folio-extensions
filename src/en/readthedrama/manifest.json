@@ -2,7 +2,7 @@
   "id": "id.artivy.ext.readthedrama",
   "name": "ReadTheDrama",
   "lang": "en",
-  "version": 2,
+  "version": 3,
   "api": 1,
   "hosts": [
     "readthedrama.com"

@@ -36,10 +36,11 @@
       const r = await fetch(`/api/chapters/${at.rawId}`, { credentials: 'include' });
       if (!r.ok) return { ...g, chapters: [], nextPage: null };
       const list = ((await r.json()).chapters || []).slice().sort((a, b) => a.order - b.order);
-      const chapters = list.map(c => ({
-        u: `${location.origin}/${at.lang}/novel/${at.rawId}/${at.slug}/chapter-${c.order}`,
-        t: `Chapter ${c.order}` + (c.title ? `: ${c.title}` : ''),
-      }));
+      const chapters = list.map(c => {
+        // Many titles already start with it: "Chapter 2 Don't be afraid".
+        const name = (c.title || '').replace(/^\s*chapter\s*\d+\s*[:.\-–—]?\s*/i, '');
+        return { u: `${location.origin}/${at.lang}/novel/${at.rawId}/${at.slug}/chapter-${c.order}`, t: `Chapter ${c.order}` + (name ? `: ${name}` : '') };
+      });
       return { ...g, title: d.title || g.title, author: d.author || g.author, cover: d.image || g.cover,
         synopsis: (d.description || g.synopsis || '').slice(0, 1500), tocSel: 'wtrlab-api', chapters, nextPage: null };
     },
