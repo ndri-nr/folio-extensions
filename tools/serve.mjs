@@ -3,12 +3,13 @@
 //   emulator:  http://10.0.2.2:8080/folio/index.json
 //   phone:     adb reverse tcp:8080 tcp:8080, then http://localhost:8080/folio/index.json
 // Rebuilds on every request to index.json, so an edit shows up after Refresh in Folio.
+import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = join(root, 'dist');
 const port = +(process.env.PORT || 8080);
 const types = { '.json': 'application/json', '.js': 'text/javascript', '.png': 'image/png', '.html': 'text/html' };

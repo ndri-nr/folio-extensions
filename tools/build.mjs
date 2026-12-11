@@ -4,6 +4,7 @@
 //   node tools/build.mjs --check          check only (CI on pull requests)
 //   node tools/build.mjs --base origin/main   also require a version bump for every changed extension
 // No dependencies: Node 20+.
+import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -30,7 +31,7 @@ const FORBIDDEN = [
 const args = process.argv.slice(2);
 const check = args.includes('--check');
 const base = args.includes('--base') ? args[args.indexOf('--base') + 1] : null;
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 const src = join(root, 'src');
 const out = join(root, 'dist');
 const errors = [];
