@@ -1,0 +1,12 @@
+{
+  "id": "id.artivy.ext.98novels",
+  "name": "98Novels",
+  "lang": "en",
+  "version": 1,
+  "api": 1,
+  "hosts": [
+    "98novels.com"
+  ],
+  "nsfw": false,
+  "search": "https://98novels.com/?s={query}&post_type=fcn_story"
+}
