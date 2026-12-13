@@ -2,12 +2,12 @@
   "id": "id.artivy.ext.lunoxscans",
   "name": "Lunox Novels",
   "lang": "en",
-  "version": 1,
+  "version": 3,
   "api": 1,
   "hosts": [
     "lunoxscans.com"
   ],
   "nsfw": false,
-  "search": "https://lunoxscans.com/?s={query}&post_type=wp-manga",
-  "login": "https://lunoxscans.com/login/"
+  "search": "https://lunoxscans.com/series?query={query}",
+  "login": "https://lunoxscans.com/login"
 }
